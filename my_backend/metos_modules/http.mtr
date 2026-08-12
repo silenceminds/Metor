@@ -1,0 +1,4 @@
+// Metos Package: http v1.0.0
+fn get_version() {
+    print "1.0.0"
+}

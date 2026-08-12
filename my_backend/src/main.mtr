@@ -1,0 +1,2 @@
+let msg = "Hello from Metor!"
+print msg
