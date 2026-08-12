@@ -1,0 +1,12 @@
+# metor/Cargo.toml
+[package]
+name = "metor"
+version = "0.1.0"
+edition = "2021"
+authors = ["Aditya <aditya@metor.dev>"]
+description = "The Metor Programming Language Compiler"
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+colored = "2.0"
+inkwell = { version = "0.8.0", features = ["llvm15-0", "target-all"] }

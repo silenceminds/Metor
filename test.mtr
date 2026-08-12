@@ -1,0 +1,15 @@
+// test.rm
+let max_score = 100
+let my_score = 110
+
+if my_score > max_score {
+    print 9999.0 // We win!
+} else {
+    print 0.0 // We lose
+}
+
+// Test equality
+let magic_number = 42
+if magic_number == 42 {
+    print 1.0 // Should print true (1)
+}

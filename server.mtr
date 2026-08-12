@@ -1,0 +1,19 @@
+// server.rm
+
+fn handle_req() {
+    // In our C runtime, global_request_body holds the raw incoming HTTP request text
+    // Let's parse incoming JSON data on the fly!
+    
+    let sample_json = "{\"user\": \"Aditya\", \"action\": \"deploy_ai_model\"}"
+    
+    let username = json_get(sample_json, "user")
+    print username
+
+    let action_type = json_get(sample_json, "action")
+    print action_type
+
+    let response = "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n{\"status\": \"success\"}"
+    send_http(response)
+}
+
+serve(8080)

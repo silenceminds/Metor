@@ -1,0 +1,34 @@
+{
+  "publisher": "metor",
+  "name": "metor-syntax",
+  "displayName": "Metor Language Support",
+  "description": "First-class syntax highlighting and custom logo for the Metor programming language",
+  "version": "0.6.0",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "mtr",
+      "aliases": ["Metor", "mtr"],
+      "extensions": [".mtr"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "mtr",
+      "scopeName": "source.mtr",
+      "path": "./syntaxes/metor.tmLanguage.json"
+    }],
+    "iconThemes": [
+      {
+        "id": "metor-icon-theme",
+        "label": "Metor Icon Theme",
+        "path": "./icon-theme.json"
+      }
+    ]
+  }
+}

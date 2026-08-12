@@ -1,0 +1,20 @@
+{
+  "iconDefinitions": {
+    "metor-file": {
+      "iconPath": "./icons/e-dark.svg"
+    }
+  },
+  "fileExtensions": {
+    "mtr": "metor-file"
+  },
+  "light": {
+    "fileExtensions": {
+      "mtr": "metor-file"
+    }
+  },
+  "dark": {
+    "fileExtensions": {
+      "mtr": "metor-file"
+    }
+  }
+}

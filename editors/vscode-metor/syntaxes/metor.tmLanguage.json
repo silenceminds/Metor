@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Metor",
+  "scopeName": "source.mtr",
+  "fileTypes": ["mtr"],
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.rm",
+      "match": "//.*$"
+    },
+    {
+      "name": "string.quoted.double.rm",
+      "begin": "\"",
+      "end": "\""
+    },
+    {
+      "name": "keyword.control.rm",
+      "match": "\\b(if|else|return|fn|async)\\b"
+    },
+    {
+      "name": "storage.type.rm",
+      "match": "\\b(let|mut)\\b"
+    },
+    {
+      "name": "support.function.rm",
+      "match": "\\b(print|serve|send_http|json_get|matmul)\\b"
+    },
+    {
+      "name": "constant.numeric.rm",
+      "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Metor temporary compilation files
+*.o
+*.ll
+*.s
+app
+
+# Node modules & VSIX packages from VS Code extension
+node_modules/
+editors/vscode-metor/*.vsix
+
+# IDE and OS specific files
+.DS_Store
+.vscode/*
+!.vscode/settings.json
