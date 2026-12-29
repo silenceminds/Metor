@@ -72,7 +72,32 @@ code, pre {
   align-items: center;
   gap: 10px;
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-org {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.nav-gh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.nav-gh:hover {
+  color: var(--orange-dark);
 }
 
 .brand-mark {
@@ -122,6 +147,7 @@ code, pre {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   font-weight: 600;
   border-radius: 10px;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
@@ -167,10 +193,26 @@ code, pre {
 
 /* Hero */
 .hero {
-  padding: 72px 0 64px;
+  position: relative;
+  overflow: hidden;
+  padding: 78px 0 68px;
   background: radial-gradient(circle at 82% 18%, rgba(249, 115, 22, 0.14), transparent 45%),
               linear-gradient(180deg, #fff 0%, #fff7ed 100%);
   border-bottom: 1px solid var(--border);
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(249, 115, 22, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 85%);
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-grid {
@@ -392,13 +434,14 @@ code, pre {
 }
 
 .icon-box {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 12px;
-  background: var(--surface-alt);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--orange-dark);
   display: grid;
   place-items: center;
-  font-size: 1.25rem;
   margin-bottom: 16px;
 }
 
@@ -469,10 +512,10 @@ code, pre {
 }
 
 .arch-arrow {
-  font-size: 1.4rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--orange);
-  text-align: center;
 }
 
 /* Filter Bar & Component Grid */
@@ -514,13 +557,27 @@ code, pre {
   color: #fff;
 }
 
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
 .search-input {
-  min-width: 240px;
-  padding: 9px 14px;
+  min-width: 260px;
+  padding: 9px 14px 9px 36px;
   border-radius: 10px;
   border: 1px solid var(--border);
   font-size: 0.9rem;
   outline: none;
+  background: #fff;
 }
 
 .search-input:focus {
@@ -634,6 +691,9 @@ code, pre {
 }
 
 .doc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 8px 14px;
   border-radius: 10px;
   background: #fff;
@@ -641,11 +701,17 @@ code, pre {
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--ink);
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-chip svg {
+  color: var(--orange-dark);
 }
 
 .doc-chip:hover {
   border-color: var(--orange);
   color: var(--orange-dark);
+  transform: translateY(-1px);
 }
 
 .terminal-card {

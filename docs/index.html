@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Metor 2 — Component-Divided, Power-Aware Server Language</title>
-  <meta name="description" content="Metor 2 (.mtr) is a component-divided, secure-by-default, power-aware programming language built for servers and server-room infrastructure." />
+  <title>Metor 2 — Component-Divided, Power-Aware Server Language | silenceminds</title>
+  <meta name="description" content="Metor 2 (.mtr) by silenceminds is a component-divided, secure-by-default, power-aware programming language built for servers and server-room infrastructure." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,15 +17,27 @@
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <span class="brand-mark">m</span>
-        <span class="brand-name">Metor <span class="brand-ver">2</span></span>
+        <span class="brand-text">
+          <span class="brand-name">Metor <span class="brand-ver">2</span></span>
+          <span class="brand-org">by silenceminds</span>
+        </span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
       <nav class="nav-links" id="navLinks">
         <a href="#features">Features</a>
         <a href="#architecture">Architecture</a>
-        <a href="#components">22 Components</a>
+        <a href="#components">Components</a>
         <a href="#cli">Forge CLI</a>
         <a href="getting-started.md">Guides</a>
+        <a href="https://github.com/silenceminds/Metor" target="_blank" rel="noopener" class="nav-gh" aria-label="GitHub Repository">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
         <a href="#install" class="btn btn-sm btn-primary">Get Started</a>
       </nav>
     </div>
@@ -34,11 +46,12 @@
   <!-- Hero -->
   <main id="top">
     <section class="hero">
+      <div class="hero-pattern" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="badge">
             <span class="badge-dot"></span>
-            Metor 2 · v2.0.0 · Server-Room Edition
+            silenceminds · Metor 2 · v2.0.0
           </div>
           <h1>
             Build servers that are
@@ -46,17 +59,22 @@
             and <span class="text-orange">power-aware</span>.
           </h1>
           <p class="hero-sub">
-            Metor 2 (<code>.mtr</code>) is an independent programming language and embeddable Rust library designed for server rooms. It enforces component-divided <code>app</code> architecture, capability sandboxing, and automatic <code>eco</code> / <code>balanced</code> / <code>turbo</code> power management.
+            Metor 2 (<code>.mtr</code>) is an independent programming language and embeddable Rust library built by <strong>silenceminds</strong> for server rooms. It enforces component-divided <code>app</code> architecture, capability sandboxing, and automatic <code>eco</code> / <code>balanced</code> / <code>turbo</code> power management.
           </p>
           <div class="hero-actions">
-            <a href="#install" class="btn btn-primary btn-lg">Start Building →</a>
+            <a href="#install" class="btn btn-primary btn-lg">
+              <span>Start Building</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
             <a href="#components" class="btn btn-outline btn-lg">Explore 22 Components</a>
           </div>
           <div class="hero-stats">
             <div class="stat"><strong>22</strong><span>Built-in Components</span></div>
             <div class="stat"><strong>3</strong><span>Power Modes</span></div>
-            <div class="stat"><strong>8</strong><span>Security Capabilities</span></div>
-            <div class="stat"><strong>0</strong><span>Runtime Dependencies</span></div>
+            <div class="stat"><strong>8</strong><span>Capabilities</span></div>
+            <div class="stat"><strong>0</strong><span>Runtime Deps</span></div>
           </div>
         </div>
 
@@ -138,36 +156,68 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
         <div class="section-head">
           <span class="eyebrow">Why Metor 2</span>
           <h2>Engineered for real server rooms</h2>
-          <p>Every core requirement of modern backend infrastructure is built into the compiler and runtime — not bolted on later.</p>
+          <p>Every core requirement of modern backend infrastructure is built directly into the compiler and runtime.</p>
         </div>
         <div class="feature-grid">
           <article class="card">
-            <div class="icon-box">🧩</div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </div>
             <h3>Component-Divided Format</h3>
             <p>Keep services small and clean. Enforce splitting code into isolated <code>component</code> pieces composed inside an <code>app</code> root with automatic circular-dependency checks.</p>
           </article>
           <article class="card">
-            <div class="icon-box">⚡</div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
             <h3>Power Management</h3>
             <p>Switch between <code>eco</code>, <code>balanced</code>, and <code>turbo</code> profiles. Idle servers sleep cleanly using <code>select()</code> instead of burning CPU in busy-wait loops.</p>
           </article>
           <article class="card">
-            <div class="icon-box">🛡️</div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
             <h3>Secure Under the Hood</h3>
             <p>Compile-time capability sandboxing (<code>net</code>, <code>fs</code>, <code>io</code>, <code>crypto</code>, <code>env</code>, <code>power</code>, <code>json</code>, <code>tensor</code>), security headers, rate limiting, timeouts, and constant-time equality.</p>
           </article>
           <article class="card">
-            <div class="icon-box">📏</div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/>
+                <path d="M2 14h4M10 8h4M18 16h4"/>
+              </svg>
+            </div>
             <h3>Custom Rule Engine</h3>
             <p>Configure <code>max_component_lines</code>, <code>max_functions_per_component</code>, <code>max_nesting_depth</code>, and <code>forbid_calls</code> in <code>rule</code> blocks or <code>metos.toml</code>.</p>
           </article>
           <article class="card">
-            <div class="icon-box">🌡️</div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="7" rx="2"/>
+                <rect x="2" y="14" width="20" height="7" rx="2"/>
+                <path d="M6 6.5h.01M6 17.5h.01M10 6.5h8M10 17.5h8"/>
+              </svg>
+            </div>
             <h3>Server-Room Ready</h3>
             <p>First-class components for thermal throttling (<code>std/thermal</code>), UPS battery shedding (<code>std/ups</code>), clustering, health probes, metrics, queues, and firewalls.</p>
           </article>
           <article class="card">
-            <div class="icon-box">🦀</div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
             <h3>Library &amp; Native Binary</h3>
             <p>Embed Metor 2 via its Rust library crate (<code>src/lib.rs</code>) or compile <code>.mtr</code> projects directly into fast, zero-dependency native executables.</p>
           </article>
@@ -189,19 +239,31 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
             <h4>metos.toml</h4>
             <p>[power] · [security] · [rules]</p>
           </div>
-          <div class="arch-arrow">→</div>
+          <div class="arch-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </div>
           <div class="arch-node">
             <span class="arch-tag">Pieces</span>
             <h4>src/components/*.mtr</h4>
             <p>Isolated <code>component</code> blocks with <code>pub fn</code></p>
           </div>
-          <div class="arch-arrow">→</div>
+          <div class="arch-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </div>
           <div class="arch-node">
             <span class="arch-tag">Root</span>
             <h4>src/app.mtr</h4>
             <p><code>app</code> routes + <code>serve(port)</code></p>
           </div>
-          <div class="arch-arrow">→</div>
+          <div class="arch-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </div>
           <div class="arch-node arch-node-accent">
             <span class="arch-tag">Output</span>
             <h4>Native Binary</h4>
@@ -228,7 +290,12 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
             <button class="pill" data-cat="security">Security (3)</button>
             <button class="pill" data-cat="power">Power &amp; Ops (3)</button>
           </div>
-          <input type="search" id="compSearch" class="search-input" placeholder="Search components (e.g. thermal, auth)..." />
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input type="search" id="compSearch" class="search-input" placeholder="Search components (e.g. thermal, auth)..." />
+          </div>
         </div>
 
         <div class="comp-grid" id="compGrid"></div>
@@ -261,13 +328,25 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
       <div class="container install-box">
         <div>
           <span class="eyebrow">Quick Start</span>
-          <h2>Run your first Metor 2 server room app</h2>
+          <h2>Run your first Metor 2 server-room app</h2>
           <p>Requires Rust &amp; Cargo plus a standard C compiler (<code>cc</code>, <code>gcc</code>, or <code>clang</code>). Optional LLVM 15 backend available via <code>--features llvm</code>.</p>
           <div class="doc-links">
-            <a href="getting-started.md" class="doc-chip">📘 Getting Started</a>
-            <a href="language-guide.md" class="doc-chip">📙 Language Guide</a>
-            <a href="components.md" class="doc-chip">🧩 Components Ref</a>
-            <a href="cli-reference.md" class="doc-chip">🛠️ CLI Reference</a>
+            <a href="getting-started.md" class="doc-chip">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Getting Started
+            </a>
+            <a href="language-guide.md" class="doc-chip">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Language Guide
+            </a>
+            <a href="components.md" class="doc-chip">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              Components Ref
+            </a>
+            <a href="cli-reference.md" class="doc-chip">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              CLI Reference
+            </a>
           </div>
         </div>
         <div class="terminal-card">
@@ -276,7 +355,7 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
             <span class="term-title">Terminal</span>
             <button class="copy-btn" data-copy-target="installCmd">Copy</button>
           </div>
-          <pre id="installCmd"><code>git clone https://github.com/adi6206096675/Metor.git
+          <pre id="installCmd"><code>git clone https://github.com/silenceminds/Metor.git
 cd Metor
 cargo run -- doctor
 cargo run -- std
@@ -291,9 +370,12 @@ cargo run -- run examples/datacenter_app</code></pre>
     <div class="container footer-inner">
       <div class="brand">
         <span class="brand-mark">m</span>
-        <span class="brand-name">Metor <span class="brand-ver">2</span></span>
+        <span class="brand-text">
+          <span class="brand-name">Metor <span class="brand-ver">2</span></span>
+          <span class="brand-org">by silenceminds</span>
+        </span>
       </div>
-      <p>MIT License · Built under AROM Labs · <a href="https://github.com/adi6206096675/Metor" target="_blank" rel="noopener">GitHub</a></p>
+      <p>MIT License · Maintained by <a href="https://github.com/silenceminds" target="_blank" rel="noopener">silenceminds</a> · <a href="https://github.com/silenceminds/Metor" target="_blank" rel="noopener">github.com/silenceminds/Metor</a></p>
     </div>
   </footer>
 

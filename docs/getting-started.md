@@ -11,7 +11,7 @@
 ## 1. Check Your Toolchain
 
 ```bash
-git clone https://github.com/adi6206096675/Metor.git
+git clone https://github.com/silenceminds/Metor.git
 cd Metor
 cargo run -- doctor
 ```
