@@ -217,8 +217,8 @@ code, pre {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 44px;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 40px;
   align-items: center;
 }
 
@@ -352,8 +352,37 @@ code, pre {
   display: none;
   padding: 20px;
   overflow-x: auto;
-  font-size: 0.84rem;
+  font-size: 0.79rem;
   line-height: 1.65;
+  scrollbar-width: thin;
+  scrollbar-color: #57534e #1c1917;
+}
+
+.code-pane::-webkit-scrollbar,
+.terminal-card pre::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+.code-pane::-webkit-scrollbar-track,
+.terminal-card pre::-webkit-scrollbar-track {
+  background: #1c1917;
+}
+
+.code-pane::-webkit-scrollbar-thumb,
+.terminal-card pre::-webkit-scrollbar-thumb {
+  background: #44403c;
+  border-radius: 999px;
+}
+
+.code-pane::-webkit-scrollbar-thumb:hover,
+.terminal-card pre::-webkit-scrollbar-thumb:hover {
+  background: var(--orange);
+}
+
+.code-pane::-webkit-scrollbar-corner,
+.terminal-card pre::-webkit-scrollbar-corner {
+  background: #1c1917;
 }
 
 .code-pane.active {
@@ -747,10 +776,12 @@ code, pre {
 
 .terminal-card pre {
   padding: 18px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   line-height: 1.7;
   overflow-x: auto;
   color: #fed7aa;
+  scrollbar-width: thin;
+  scrollbar-color: #57534e #1c1917;
 }
 
 /* Footer */
