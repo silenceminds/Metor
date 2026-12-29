@@ -225,8 +225,86 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
       </div>
     </section>
 
+    <!-- What is Component-Divided -->
+    <section class="section section-tinted" id="component-model">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Core Concept</span>
+          <h2>What is a Component-Divided language?</h2>
+          <p>Instead of dumping an entire server into one giant file, Metor 2 splits every responsibility into small, self-contained <code>component</code> pieces and wires them together inside one clean <code>app</code> root.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card compare-muted">
+            <div class="compare-head">
+              <span class="compare-badge muted">Traditional Single-File Server</span>
+            </div>
+            <p class="compare-desc">Routing, auth, database, logging, and power code all live in one large file sharing the same scope and permissions.</p>
+            <ul class="compare-list">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                One oversized file becomes hard to read and maintain
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                Every function can access network, files, and secrets
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                Circular calls and tangled dependencies creep in silently
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                Modularity is optional — teams have to enforce it manually
+              </li>
+            </ul>
+          </div>
+
+          <div class="compare-card compare-accent">
+            <div class="compare-head">
+              <span class="compare-badge accent">Metor 2 Component-Divided Layout</span>
+            </div>
+            <p class="compare-desc">Each feature is its own isolated <code>component</code> with strict permissions, public exports, and compiler-enforced size limits.</p>
+            <ul class="compare-list">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Small focused files (<code>auth.mtr</code>, <code>health.mtr</code>, <code>rack_guard.mtr</code>)
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Each component only gets the capabilities it declares (e.g. <code>[crypto]</code>)
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Private helpers stay hidden; only <code>pub fn</code> is callable outside
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                The compiler blocks monoliths, oversized pieces, and cycles automatically
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="why-row">
+          <div class="why-item">
+            <h4>Why it matters for security</h4>
+            <p>If an API component does not declare <code>[fs]</code> or <code>[env]</code>, it cannot read files or secrets — reducing blast radius before code even runs.</p>
+          </div>
+          <div class="why-item">
+            <h4>Why it matters for servers</h4>
+            <p>Only the root <code>app</code> block can open ports with <code>serve()</code>. Components stay pure, reusable handlers that are easy to test with <code>forge test</code>.</p>
+          </div>
+          <div class="why-item">
+            <h4>Why it matters for teams</h4>
+            <p>Custom rules in <code>metos.toml</code> enforce the same clean layout for every developer so the codebase stays fast to navigate as it grows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Architecture Diagram -->
-    <section class="section section-tinted" id="architecture">
+    <section class="section" id="architecture">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Architecture</span>
@@ -274,7 +352,7 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
     </section>
 
     <!-- 22 Components Library -->
-    <section class="section" id="components">
+    <section class="section section-tinted" id="components">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Standard Library</span>
@@ -303,7 +381,7 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
     </section>
 
     <!-- Forge CLI -->
-    <section class="section section-tinted" id="cli">
+    <section class="section" id="cli">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Toolchain</span>
@@ -324,7 +402,7 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
     </section>
 
     <!-- Quick Start / Install -->
-    <section class="section" id="install">
+    <section class="section section-tinted" id="install">
       <div class="container install-box">
         <div>
           <span class="eyebrow">Quick Start</span>
