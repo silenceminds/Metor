@@ -58,4 +58,4 @@ cargo build --features llvm
 
 ## License
 
-MIT License. Maintained by [silenceminds](https://github.com/silenceminds).
+MIT License. Built under [AROM](https://arom.adityaaadi.cv) · Maintained by [silenceminds](https://github.com/silenceminds).
