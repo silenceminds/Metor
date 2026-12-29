@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2.0.1" />
 </head>
 <body>
   <!-- Navigation -->
@@ -464,10 +464,10 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
             </table>
           </div>
           <div class="prot-grid">
-            <div class="prot-card"><strong>Auto Security Headers</strong><span><code>http_response()</code> injects <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: no-referrer</code>, and <code>Cache-Control: no-store</code>.</span></div>
-            <div class="prot-card"><strong>Rate Limiting</strong><span>Built-in sliding-window limiter (default <code>120/min</code>) returns <code>429 Too Many Requests</code> automatically when exceeded.</span></div>
-            <div class="prot-card"><strong>Socket Timeouts &amp; Caps</strong><span><code>SO_RCVTIMEO</code> / <code>SO_SNDTIMEO</code> (default <code>5000ms</code>) and bounded request size (<code>65536</code> bytes) defend against slowloris and oversized payloads.</span></div>
-            <div class="prot-card"><strong>Safe Primitives</strong><span>Constant-time <code>secure_eq()</code>, XSS <code>escape_html()</code>, traversal-blocking <code>safe_path()</code>, safe div/mod, and bounds-checked arrays.</span></div>
+            <div class="prot-card"><strong>Auto Security Headers</strong> <span><code>http_response()</code> injects <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: no-referrer</code>, and <code>Cache-Control: no-store</code>.</span></div>
+            <div class="prot-card"><strong>Rate Limiting</strong> <span>Built-in sliding-window limiter (default <code>120/min</code>) returns <code>429 Too Many Requests</code> automatically when exceeded.</span></div>
+            <div class="prot-card"><strong>Socket Timeouts &amp; Caps</strong> <span><code>SO_RCVTIMEO</code> / <code>SO_SNDTIMEO</code> (default <code>5000ms</code>) and bounded request size (<code>65536</code> bytes) defend against slowloris and oversized payloads.</span></div>
+            <div class="prot-card"><strong>Safe Primitives</strong> <span>Constant-time <code>secure_eq()</code>, XSS <code>escape_html()</code>, traversal-blocking <code>safe_path()</code>, safe div/mod, and bounds-checked arrays.</span></div>
           </div>
         </div>
 
@@ -641,6 +641,6 @@ forge run my_server</code></pre>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2.0.1"></script>
 </body>
 </html>
