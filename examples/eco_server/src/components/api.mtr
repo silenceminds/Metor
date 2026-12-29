@@ -1,0 +1,7 @@
+// examples/eco_server/src/components/api.mtr
+component Api [json, crypto] {
+    pub fn hello(): str {
+        let safe_name = escape_html("Metor")
+        return "{\"message\":\"Hello from " + safe_name + " Component Server!\"}"
+    }
+}

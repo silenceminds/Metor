@@ -1,0 +1,19 @@
+// examples/datacenter_app/src/components/rack_guard.mtr
+// Custom server-room component combining thermal, UPS, and audit logging.
+import std/thermal
+import std/ups
+import std/logger
+
+component RackGuard [power] {
+    pub fn evaluate(temp_c: num, battery_pct: num): str {
+        if Ups.is_critical(battery_pct) {
+            Logger.error("rack_guard", "UPS critical — switching to graceful shutdown")
+            return Ups.on_battery_action(battery_pct)
+        }
+        if Thermal.alert_needed(temp_c, 75) {
+            Logger.warn("rack_guard", "High rack temperature — throttling to eco mode")
+            return Thermal.apply_policy(temp_c)
+        }
+        return Thermal.apply_policy(temp_c)
+    }
+}

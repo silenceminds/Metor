@@ -1,0 +1,6 @@
+// examples/eco_server/src/components/health.mtr
+component Health [power] {
+    pub fn status(): str {
+        return power_stats()
+    }
+}

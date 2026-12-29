@@ -1,0 +1,33 @@
+// examples/datacenter_app/src/app.mtr — Metor 2 Server-Room Application Example
+import std/health
+import std/metrics
+import std/cluster
+import std/firewall
+import std/logger
+import RackGuard
+
+power {
+    mode = "eco"
+    idle_sleep_ms = 50
+    cpu_budget_pct = 70
+}
+
+rule ServerRoomModularity {
+    require_components = true
+    require_app_format = true
+    max_component_lines = 120
+    max_functions_per_component = 8
+    forbid_serve_in_component = true
+}
+
+app DataCenterNode {
+    route GET "/healthz" => Health.live
+    route GET "/metrics" => Metrics.power_json
+
+    pub fn start() {
+        Logger.info("datacenter", Cluster.node_info("node-01", "rack-A4", "leader"))
+        let mode = RackGuard.evaluate(62, 95)
+        Logger.info("datacenter", "Applied power mode: " + mode)
+        Logger.info("datacenter", "Health: " + Health.ready(true))
+    }
+}

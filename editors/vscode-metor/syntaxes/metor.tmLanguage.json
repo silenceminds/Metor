@@ -5,29 +5,48 @@
   "fileTypes": ["mtr"],
   "patterns": [
     {
-      "name": "comment.line.double-slash.rm",
+      "name": "comment.block.mtr",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "comment.line.double-slash.mtr",
       "match": "//.*$"
     },
     {
-      "name": "string.quoted.double.rm",
+      "name": "string.quoted.double.mtr",
       "begin": "\"",
-      "end": "\""
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.mtr",
+          "match": "\\\\."
+        }
+      ]
     },
     {
-      "name": "keyword.control.rm",
-      "match": "\\b(if|else|return|fn|async)\\b"
+      "name": "keyword.control.mtr",
+      "match": "\\b(if|else|while|for|in|break|continue|return|fn|pub|async)\\b"
     },
     {
-      "name": "storage.type.rm",
-      "match": "\\b(let|mut)\\b"
+      "name": "keyword.other.architecture.mtr",
+      "match": "\\b(component|app|import|use|allow|deny|route|power|rule)\\b"
     },
     {
-      "name": "support.function.rm",
-      "match": "\\b(print|serve|send_http|json_get|matmul)\\b"
+      "name": "storage.type.mtr",
+      "match": "\\b(let|mut|const|num|str|bool|array|void)\\b"
     },
     {
-      "name": "constant.numeric.rm",
-      "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+      "name": "constant.language.boolean.mtr",
+      "match": "\\b(true|false)\\b"
+    },
+    {
+      "name": "support.function.mtr",
+      "match": "\\b(print|serve|send_http|http_response|req_method|req_path|req_body|json_get|matmul|power_mode|set_power_mode|power_stats|sleep_ms|cpu_yield|secure_eq|escape_html|safe_path|hash_fnv|env_get|str_len|num_to_str|arr_len)\\b"
+    },
+    {
+      "name": "constant.numeric.mtr",
+      "match": "\\b[0-9][0-9_]*(\\.[0-9_]+)?\\b"
     }
   ]
 }

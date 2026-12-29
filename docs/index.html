@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metor 2 — Component-Divided, Power-Aware Server Language</title>
+  <meta name="description" content="Metor 2 (.mtr) is a component-divided, secure-by-default, power-aware programming language built for servers and server-room infrastructure." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">m</span>
+        <span class="brand-name">Metor <span class="brand-ver">2</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#components">22 Components</a>
+        <a href="#cli">Forge CLI</a>
+        <a href="getting-started.md">Guides</a>
+        <a href="#install" class="btn btn-sm btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Metor 2 · v2.0.0 · Server-Room Edition
+          </div>
+          <h1>
+            Build servers that are
+            <span class="text-orange">modular, secure,</span>
+            and <span class="text-orange">power-aware</span>.
+          </h1>
+          <p class="hero-sub">
+            Metor 2 (<code>.mtr</code>) is an independent programming language and embeddable Rust library designed for server rooms. It enforces component-divided <code>app</code> architecture, capability sandboxing, and automatic <code>eco</code> / <code>balanced</code> / <code>turbo</code> power management.
+          </p>
+          <div class="hero-actions">
+            <a href="#install" class="btn btn-primary btn-lg">Start Building →</a>
+            <a href="#components" class="btn btn-outline btn-lg">Explore 22 Components</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>22</strong><span>Built-in Components</span></div>
+            <div class="stat"><strong>3</strong><span>Power Modes</span></div>
+            <div class="stat"><strong>8</strong><span>Security Capabilities</span></div>
+            <div class="stat"><strong>0</strong><span>Runtime Dependencies</span></div>
+          </div>
+        </div>
+
+        <div class="hero-code-card">
+          <div class="code-tabs" role="tablist">
+            <button class="tab active" data-tab="app">src/app.mtr</button>
+            <button class="tab" data-tab="comp">rack_guard.mtr</button>
+            <button class="tab" data-tab="toml">metos.toml</button>
+            <button class="copy-btn" id="heroCopyBtn" title="Copy code">Copy</button>
+          </div>
+          <pre class="code-pane active" id="tab-app"><code><span class="kw">import</span> std/health
+<span class="kw">import</span> std/metrics
+<span class="kw">import</span> std/cluster
+<span class="kw">import</span> std/logger
+<span class="kw">import</span> RackGuard
+
+<span class="kw">power</span> {
+    mode = <span class="str">"eco"</span>
+    idle_sleep_ms = <span class="num">50</span>
+    cpu_budget_pct = <span class="num">70</span>
+}
+
+<span class="kw">app</span> DataCenterNode {
+    <span class="kw">route</span> GET <span class="str">"/healthz"</span> =&gt; Health.live
+    <span class="kw">route</span> GET <span class="str">"/metrics"</span> =&gt; Metrics.power_json
+
+    <span class="kw">pub fn</span> start() {
+        Logger.info(<span class="str">"dc"</span>, Cluster.node_info(<span class="str">"node-01"</span>, <span class="str">"rack-A4"</span>, <span class="str">"leader"</span>))
+        <span class="kw">let</span> mode = RackGuard.evaluate(<span class="num">62</span>, <span class="num">95</span>)
+        Logger.info(<span class="str">"dc"</span>, <span class="str">"Power mode: "</span> + mode)
+    }
+}</code></pre>
+          <pre class="code-pane" id="tab-comp"><code><span class="kw">import</span> std/thermal
+<span class="kw">import</span> std/ups
+<span class="kw">import</span> std/logger
+
+<span class="kw">component</span> RackGuard [<span class="cap">power</span>] {
+    <span class="kw">pub fn</span> evaluate(temp_c: num, battery_pct: num): str {
+        <span class="kw">if</span> Ups.is_critical(battery_pct) {
+            Logger.error(<span class="str">"rack"</span>, <span class="str">"UPS critical"</span>)
+            <span class="kw">return</span> Ups.on_battery_action(battery_pct)
+        }
+        <span class="kw">if</span> Thermal.alert_needed(temp_c, <span class="num">75</span>) {
+            Logger.warn(<span class="str">"rack"</span>, <span class="str">"Throttling to eco"</span>)
+            <span class="kw">return</span> Thermal.apply_policy(temp_c)
+        }
+        <span class="kw">return</span> Thermal.apply_policy(temp_c)
+    }
+}</code></pre>
+          <pre class="code-pane" id="tab-toml"><code><span class="sec">[package]</span>
+name = <span class="str">"datacenter_app"</span>
+version = <span class="str">"2.0.0"</span>
+format = <span class="str">"app"</span>
+
+<span class="sec">[power]</span>
+mode = <span class="str">"eco"</span>
+idle_sleep_ms = <span class="num">50</span>
+max_threads = <span class="num">8</span>
+cpu_budget_pct = <span class="num">70</span>
+
+<span class="sec">[security]</span>
+enforce_capabilities = <span class="num">true</span>
+security_headers = <span class="num">true</span>
+rate_limit_per_min = <span class="num">300</span>
+socket_timeout_ms = <span class="num">5000</span>
+
+<span class="sec">[rules]</span>
+require_components = <span class="num">true</span>
+require_app_format = <span class="num">true</span>
+max_component_lines = <span class="num">120</span>
+forbid_serve_in_component = <span class="num">true</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillars / Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why Metor 2</span>
+          <h2>Engineered for real server rooms</h2>
+          <p>Every core requirement of modern backend infrastructure is built into the compiler and runtime — not bolted on later.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card">
+            <div class="icon-box">🧩</div>
+            <h3>Component-Divided Format</h3>
+            <p>Keep services small and clean. Enforce splitting code into isolated <code>component</code> pieces composed inside an <code>app</code> root with automatic circular-dependency checks.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">⚡</div>
+            <h3>Power Management</h3>
+            <p>Switch between <code>eco</code>, <code>balanced</code>, and <code>turbo</code> profiles. Idle servers sleep cleanly using <code>select()</code> instead of burning CPU in busy-wait loops.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">🛡️</div>
+            <h3>Secure Under the Hood</h3>
+            <p>Compile-time capability sandboxing (<code>net</code>, <code>fs</code>, <code>io</code>, <code>crypto</code>, <code>env</code>, <code>power</code>, <code>json</code>, <code>tensor</code>), security headers, rate limiting, timeouts, and constant-time equality.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">📏</div>
+            <h3>Custom Rule Engine</h3>
+            <p>Configure <code>max_component_lines</code>, <code>max_functions_per_component</code>, <code>max_nesting_depth</code>, and <code>forbid_calls</code> in <code>rule</code> blocks or <code>metos.toml</code>.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">🌡️</div>
+            <h3>Server-Room Ready</h3>
+            <p>First-class components for thermal throttling (<code>std/thermal</code>), UPS battery shedding (<code>std/ups</code>), clustering, health probes, metrics, queues, and firewalls.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">🦀</div>
+            <h3>Library &amp; Native Binary</h3>
+            <p>Embed Metor 2 via its Rust library crate (<code>src/lib.rs</code>) or compile <code>.mtr</code> projects directly into fast, zero-dependency native executables.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Diagram -->
+    <section class="section section-tinted" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Architecture</span>
+          <h2>One rule-enforced component layout</h2>
+          <p>Metor 2 separates application wiring, business logic components, and power/security policies so teams can scale safely.</p>
+        </div>
+        <div class="arch-flow">
+          <div class="arch-node">
+            <span class="arch-tag">Policy</span>
+            <h4>metos.toml</h4>
+            <p>[power] · [security] · [rules]</p>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node">
+            <span class="arch-tag">Pieces</span>
+            <h4>src/components/*.mtr</h4>
+            <p>Isolated <code>component</code> blocks with <code>pub fn</code></p>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node">
+            <span class="arch-tag">Root</span>
+            <h4>src/app.mtr</h4>
+            <p><code>app</code> routes + <code>serve(port)</code></p>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node arch-node-accent">
+            <span class="arch-tag">Output</span>
+            <h4>Native Binary</h4>
+            <p>Hardened, power-aware runtime</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 22 Components Library -->
+    <section class="section" id="components">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Standard Library</span>
+          <h2>22 Built-in Metor 2 Components</h2>
+          <p>Embedded directly inside the compiler — import any component with <code>import std/&lt;name&gt;</code>.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="filterPills">
+            <button class="pill active" data-cat="all">All (22)</button>
+            <button class="pill" data-cat="core">Core (7)</button>
+            <button class="pill" data-cat="server">Server-Room (9)</button>
+            <button class="pill" data-cat="security">Security (3)</button>
+            <button class="pill" data-cat="power">Power &amp; Ops (3)</button>
+          </div>
+          <input type="search" id="compSearch" class="search-input" placeholder="Search components (e.g. thermal, auth)..." />
+        </div>
+
+        <div class="comp-grid" id="compGrid"></div>
+      </div>
+    </section>
+
+    <!-- Forge CLI -->
+    <section class="section section-tinted" id="cli">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Toolchain</span>
+          <h2>The Forge CLI</h2>
+          <p>Everything you need to scaffold, format, test, check rules, and run Metor 2 projects.</p>
+        </div>
+        <div class="cli-grid">
+          <div class="cli-card"><code>forge new my_server</code><p>Scaffold a component-divided Metor 2 app with power, security, and rule defaults.</p></div>
+          <div class="cli-card"><code>forge component auth --caps crypto</code><p>Create a new isolated component piece under <code>src/components/</code>.</p></div>
+          <div class="cli-card"><code>forge check . --strict</code><p>Validate types, capabilities, circular dependencies, and custom rules.</p></div>
+          <div class="cli-card"><code>forge std</code><p>List all 22 built-in standard &amp; server-room components.</p></div>
+          <div class="cli-card"><code>forge fmt .</code><p>Format all <code>.mtr</code> files to canonical Metor 2 style.</p></div>
+          <div class="cli-card"><code>forge test .</code><p>Run built-in <code>test_*()</code> suites with <code>assert</code> and <code>assert_eq</code>.</p></div>
+          <div class="cli-card"><code>forge repl</code><p>Launch the interactive Metor 2 shell for quick experiments.</p></div>
+          <div class="cli-card"><code>forge doctor</code><p>Diagnose your local C backend, embedded stdlib, and project config.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start / Install -->
+    <section class="section" id="install">
+      <div class="container install-box">
+        <div>
+          <span class="eyebrow">Quick Start</span>
+          <h2>Run your first Metor 2 server room app</h2>
+          <p>Requires Rust &amp; Cargo plus a standard C compiler (<code>cc</code>, <code>gcc</code>, or <code>clang</code>). Optional LLVM 15 backend available via <code>--features llvm</code>.</p>
+          <div class="doc-links">
+            <a href="getting-started.md" class="doc-chip">📘 Getting Started</a>
+            <a href="language-guide.md" class="doc-chip">📙 Language Guide</a>
+            <a href="components.md" class="doc-chip">🧩 Components Ref</a>
+            <a href="cli-reference.md" class="doc-chip">🛠️ CLI Reference</a>
+          </div>
+        </div>
+        <div class="terminal-card">
+          <div class="term-head">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="term-title">Terminal</span>
+            <button class="copy-btn" data-copy-target="installCmd">Copy</button>
+          </div>
+          <pre id="installCmd"><code>git clone https://github.com/adi6206096675/Metor.git
+cd Metor
+cargo run -- doctor
+cargo run -- std
+cargo run -- check examples/datacenter_app
+cargo run -- run examples/datacenter_app</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-mark">m</span>
+        <span class="brand-name">Metor <span class="brand-ver">2</span></span>
+      </div>
+      <p>MIT License · Built under AROM Labs · <a href="https://github.com/adi6206096675/Metor" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

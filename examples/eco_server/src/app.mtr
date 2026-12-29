@@ -1,0 +1,34 @@
+// examples/eco_server/src/app.mtr
+import Health
+import Auth
+import Api
+
+power {
+    mode = "eco"
+    idle_sleep_ms = 50
+    cpu_budget_pct = 65
+}
+
+rule Modularity {
+    require_components = true
+    require_app_format = true
+    max_component_lines = 120
+    max_functions_per_component = 8
+    forbid_serve_in_component = true
+}
+
+app EcoServer {
+    route GET "/health" => Health.status
+    route GET "/api/hello" => Api.hello
+
+    pub fn start() {
+        let ok = Auth.verify_token("metor-key", "metor-key")
+        if ok {
+            print "Auth check passed: true"
+        } else {
+            print "Auth check passed: false"
+        }
+        print "Power mode: " + power_mode()
+        print "Power stats: " + power_stats()
+    }
+}

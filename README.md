@@ -1,86 +1,61 @@
-# Metor Programming Language (`.mtr`)
+# Metor 2 Programming Language (`.mtr`) — `v2.0.0`
 
-Metor is a fully autonomous, high-performance programming language and AI tensor engine built completely from scratch using Rust and LLVM. It features its own native toolchain (**Forge**), a built-in package manager (**Metos**), high-concurrency socket networking, and a custom VS Code extension identity.
+**Metor 2** is a **component-divided, secure-by-default, power-aware** server-room programming language and embeddable Rust library (`src/lib.rs`). It ships with its own toolchain (**Forge**), package manager (**Metos**), **22 built-in standard & server-room components**, hardened C runtime (plus optional LLVM backend via `--features llvm`), VS Code extension, and interactive documentation site.
 
----
+## 📚 Documentation
 
-## 🌟 Key Features
-
-* **Dedicated File Extension (`.mtr`)**: Clean, custom syntax extension completely independent from other ecosystems.
-* **LLVM-Backed Compiler**: Engineered in Rust, utilizing a custom lexer, parser, type checker, and LLVM IR code generator to output native machine code (`.o`).
-* **Metos Package Manager**: Full project bootstrapping (`forge new`), dependency configuration (`metos.toml`), and automatic module linking from `metos_modules/`.
-* **High-Performance Runtime & AI Engine**:
-  * **Native HTTP Server (`serve`)**: Multi-threaded TCP/HTTP server loop built directly into the core runtime.
-  * **Matrix Multiplication (`matmul`)**: Low-level hardware-accelerated tensor operations for AI and machine learning workloads.
-  * **Zero-Dependency JSON Parser (`json_get`)**: Fast payload extraction for web APIs.
-* **Custom VS Code Integration**: First-class syntax highlighting and a custom branded icon theme (`.mtr` file badges).
+- **Documentation Home**: [`docs/index.html`](docs/index.html)
+- **Guides**:
+  - [Getting Started](docs/getting-started.md) — install, scaffold, build & run your first app
+  - [Language Guide](docs/language-guide.md) — syntax, `component`, `app`, `rule`, `power`, and capabilities
+  - [Components Reference](docs/components.md) — all 22 built-in standard & server-room components
+  - [Forge CLI Reference](docs/cli-reference.md) — all commands and flags
 
 ---
 
-## 📂 Project Structure
+## What's New in Metor 2 (`v2.0.0`)
 
-```text
-Metor/
-├── editors/
-│   └── vscode-metor/       # VS Code extension, syntax grammar, and icon themes
-├── src/
-│   ├── cli/                # Forge command-line interface and arguments parser
-│   ├── compiler/           # Lexer, Parser, Type Checker, Codegen, and Linker
-│   └── main.rs             # Compiler entry point
-├── Cargo.toml              # Rust compiler workspace manifest
-└── README.md
+* **Metor 2 Embeddable Library (`src/lib.rs`)**: Use `metor` as a Rust library crate (`check_file`, `compile_file`, `load_program`, `run_tests`, `format_source`, `enforce_rules`, `get_std_module`).
+* **22 Built-in Standard & Server-Room Components (`import std/<name>`)**:
+  * **Core (7)**: `std/fs`, `std/math`, `std/str`, `std/time`, `std/crypto`, `std/power`, `std/io`
+  * **Server-Room & Infrastructure (15)**: `std/router`, `std/auth`, `std/ratelimit`, `std/logger`, `std/metrics`, `std/health`, `std/cache`, `std/config`, `std/firewall`, `std/cluster`, `std/thermal`, `std/ups`, `std/queue`, `std/db`, `std/scheduler`
+  * See [`lib/README.md`](lib/README.md) and [`examples/datacenter_app/`](examples/datacenter_app/).
+* **Component-Divided App Format (`component` + `app`)**:
+  * Enforces splitting logic into small, isolated `component <Name> [caps] { ... }` pieces composed inside `app <Name> { route GET "/path" => Comp.fn ... }`.
+  * Includes circular dependency detection (`[Rule:CircularComponentDep]`), capability sandboxing (`net`, `fs`, `io`, `json`, `crypto`, `power`, `tensor`, `env`), line/function/nesting limits, and `forbid_serve_in_component`.
+* **Power Management & Server Security**:
+  * `eco` / `balanced` / `turbo` power modes with `select()` idle sleep.
+  * Automatic security headers, socket timeouts, bounded request buffers, rate limiting (`429`), constant-time `secure_eq`, `escape_html`, `safe_path`, safe division/modulo, and bounds-checked arrays.
+* **Complete Forge Toolchain**:
+  * `forge new <name>` — scaffold a component-divided Metor 2 app
+  * `forge component <name> --caps ...` — add a new component piece
+  * `forge std` — list all 22 built-in standard & server-room components
+  * `forge check <path> [--strict]` — type, capability, cycle, and rule checks
+  * `forge rules [path]` — inspect active `[rules]`, `[power]`, and `[security]` config
+  * `forge fmt [path]` — canonical `.mtr` code formatter
+  * `forge test [path]` — run built-in `test_*()` functions with `assert`/`assert_eq`
+  * `forge repl` — interactive REPL shell
+  * `forge doctor` — diagnose local compiler toolchain
+  * `forge build <path> [-o out]` / `forge run <path>` — build & run native executables
 
+---
 
-Getting Started
-Prerequisites
-Rust & Cargo (latest stable edition)
+## Quick Start
 
-LLVM / Inkwell dependencies
+```bash
+cargo test                      # Run all unit & stdlib validation tests
+cargo run -- doctor             # Check toolchain
+cargo run -- std                # List all 22 built-in components
+cargo run -- check examples/datacenter_app
+cargo run -- run examples/datacenter_app
+```
 
-C Compiler (cc / clang / gcc) for native linking
+Optional LLVM 15 backend:
 
-1. Build the Forge Toolchain
-Clone the repository and compile the compiler using Cargo:
+```bash
+cargo build --features llvm
+```
 
-Bash
-git clone [https://github.com/adi6206096675/Metor.git](https://github.com/adi6206096675/Metor.git)
-cd Metor
-cargo build --release
-2. Create a New Metor Project
-Initialize a new project using the Forge CLI:
+## License
 
-Bash
-cargo run -- new my_backend
-cd my_backend
-This generates a structured workspace containing:
-
-metos.toml — Package configuration and dependency declarations.
-
-src/main.mtr — Main source entry point.
-
-3. Install Dependencies
-Resolve and fetch package modules into metos_modules/:
-
-Bash
-cargo run --manifest-path ../Cargo.toml -- install
-4. Build or Run Your Program
-Compile your .mtr source file into a standalone native executable:
-
-Bash
-cargo run --manifest-path ../Cargo.toml -- run src/main.mtr
-📝 Example Metor Code
-Code snippet
-// Simple HTTP Server and Tensor Processing example in Metor
-let msg = "Hello from Metor AI Engine!"
-print msg
-
-fn handle_req() {
-    send_http("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\nHello from Metor Server!")
-}
-
-// Start the native server loop on port 8080
-serve(8080)
-🛡️ License
-Distributed under the MIT License. See LICENSE for more information.
-
-Build under AROM Labs
+MIT License. Built under AROM Labs.

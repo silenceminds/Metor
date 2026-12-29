@@ -1,9 +1,9 @@
 {
   "publisher": "metor",
   "name": "metor-syntax",
-  "displayName": "Metor Language Support",
-  "description": "First-class syntax highlighting and custom logo for the Metor programming language",
-  "version": "0.6.0",
+  "displayName": "Metor 2 Language Support",
+  "description": "First-class syntax highlighting and custom logo for the Metor 2 programming language",
+  "version": "2.0.0",
   "engines": {
     "vscode": "^1.60.0"
   },

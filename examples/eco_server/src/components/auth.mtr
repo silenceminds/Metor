@@ -1,0 +1,6 @@
+// examples/eco_server/src/components/auth.mtr
+component Auth [crypto] {
+    pub fn verify_token(provided: str, expected: str): bool {
+        return secure_eq(provided, expected)
+    }
+}

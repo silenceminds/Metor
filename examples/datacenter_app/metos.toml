@@ -1,0 +1,26 @@
+[package]
+name = "datacenter_app"
+version = "2.0.0"
+format = "app"
+
+[power]
+mode = "eco"
+max_threads = 8
+idle_sleep_ms = 50
+max_memory_mb = 256
+cpu_budget_pct = 70
+
+[security]
+enforce_capabilities = true
+security_headers = true
+rate_limit_per_min = 300
+max_request_bytes = 65536
+socket_timeout_ms = 5000
+
+[rules]
+require_components = true
+require_app_format = true
+max_component_lines = 120
+max_functions_per_component = 8
+forbid_serve_in_component = true
+max_nesting_depth = 5
