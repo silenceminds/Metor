@@ -380,18 +380,192 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
       </div>
     </section>
 
+    <!-- Power Modes & Security & Rules -->
+    <section class="section" id="power-security">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Efficiency &amp; Security</span>
+          <h2>Power Modes, Capabilities &amp; Custom Rules</h2>
+          <p>Exact runtime defaults and compile-time guardrails built into Metor 2 — zero external plugins needed.</p>
+        </div>
+
+        <!-- 1. Power Modes Breakdown -->
+        <div class="ref-block">
+          <h3 class="ref-title">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Power Modes Breakdown
+          </h3>
+          <p class="ref-sub">Instead of busy-waiting for incoming connections, Metor 2's server loop uses <code>select()</code> with an idle timeout controlled by the active power mode. Change modes statically in <code>metos.toml</code> or dynamically via <code>set_power_mode(mode)</code>.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  <th>Default <code>idle_sleep_ms</code></th>
+                  <th>Thermal Trigger (<code>std/thermal</code>)</th>
+                  <th>UPS Trigger (<code>std/ups</code>)</th>
+                  <th>Best For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="mode-pill eco">eco</span></td>
+                  <td><code>50 ms</code></td>
+                  <td><code>temp_c &gt;= 75°C</code></td>
+                  <td><code>battery &lt;= 40%</code> (shed load / shutdown at <code>&lt;= 15%</code>)</td>
+                  <td>Idle servers, edge nodes, hot racks, battery backup</td>
+                </tr>
+                <tr>
+                  <td><span class="mode-pill balanced">balanced</span></td>
+                  <td><code>15 ms</code></td>
+                  <td><code>55°C – 74°C</code></td>
+                  <td><code>battery &gt; 40%</code> on backup</td>
+                  <td>General production APIs and mixed workloads</td>
+                </tr>
+                <tr>
+                  <td><span class="mode-pill turbo">turbo</span></td>
+                  <td><code>2 ms</code></td>
+                  <td><code>temp_c &lt; 55°C</code></td>
+                  <td>AC power / healthy thermal headroom</td>
+                  <td>Peak traffic bursts and low-latency services</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ref-note"><strong>Telemetry:</strong> Call <code>power_mode()</code>, <code>power_stats()</code> (returns JSON with <code>requests</code>, <code>idle_cycles</code>, <code>idle_sleep_ms</code>, <code>cpu_budget_pct</code>, <code>max_memory_mb</code>, <code>max_threads</code>), <code>sleep_ms(ms)</code>, or <code>cpu_yield()</code>.</p>
+        </div>
+
+        <!-- 2. Security & Capabilities Table -->
+        <div class="ref-block">
+          <h3 class="ref-title">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Security Capabilities &amp; Runtime Protections
+          </h3>
+          <p class="ref-sub">When a component lists capabilities (e.g. <code>component Auth [crypto]</code>) or uses <code>allow</code> / <code>deny</code>, calling a function outside its granted capability fails compilation immediately.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Protected Functions</th>
+                  <th>Security Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>net</code></td><td><code>serve</code>, <code>send_http</code>, <code>http_response</code>, <code>req_method</code>, <code>req_path</code>, <code>req_body</code></td><td>Restricts opening sockets and handling raw HTTP traffic</td></tr>
+                <tr><td><code>fs</code></td><td><code>file_read</code>, <code>file_write</code>, <code>file_append</code>, <code>file_exists</code></td><td>Guards disk access; automatically sanitized via <code>safe_path()</code></td></tr>
+                <tr><td><code>io</code></td><td><code>input_line</code>, <code>exit_code</code></td><td>Controls interactive stdin reads and process termination</td></tr>
+                <tr><td><code>crypto</code></td><td><code>secure_eq</code>, <code>hash_fnv</code>, <code>escape_html</code>, <code>safe_path</code></td><td>Gates security primitives, timing-safe compares, and escaping</td></tr>
+                <tr><td><code>env</code></td><td><code>env_get</code>, <code>env_set</code></td><td>Prevents components from reading or mutating secrets unexpectedly</td></tr>
+                <tr><td><code>power</code></td><td><code>power_mode</code>, <code>set_power_mode</code>, <code>power_stats</code>, <code>sleep_ms</code>, <code>cpu_yield</code></td><td>Separates power/thermal policy control from regular business logic</td></tr>
+                <tr><td><code>json</code></td><td><code>json_get</code></td><td>Bounds-checked JSON payload extraction using rotating buffers</td></tr>
+                <tr><td><code>tensor</code></td><td><code>matmul</code></td><td>Hardware-safe matrix multiplication with dimension overflow checks</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prot-grid">
+            <div class="prot-card"><strong>Auto Security Headers</strong><span><code>http_response()</code> injects <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: no-referrer</code>, and <code>Cache-Control: no-store</code>.</span></div>
+            <div class="prot-card"><strong>Rate Limiting</strong><span>Built-in sliding-window limiter (default <code>120/min</code>) returns <code>429 Too Many Requests</code> automatically when exceeded.</span></div>
+            <div class="prot-card"><strong>Socket Timeouts &amp; Caps</strong><span><code>SO_RCVTIMEO</code> / <code>SO_SNDTIMEO</code> (default <code>5000ms</code>) and bounded request size (<code>65536</code> bytes) defend against slowloris and oversized payloads.</span></div>
+            <div class="prot-card"><strong>Safe Primitives</strong><span>Constant-time <code>secure_eq()</code>, XSS <code>escape_html()</code>, traversal-blocking <code>safe_path()</code>, safe div/mod, and bounds-checked arrays.</span></div>
+          </div>
+        </div>
+
+        <!-- 3. Custom Rules Reference -->
+        <div class="ref-block">
+          <h3 class="ref-title">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M2 14h4M10 8h4M18 16h4"/></svg>
+            Custom Rules Reference (<code>metos.toml</code> &amp; <code>rule</code> blocks)
+          </h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Rule Key</th>
+                  <th>Default</th>
+                  <th>What It Enforces at Compile Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>require_components</code></td><td><code>true</code></td><td>Rejects monolithic servers/apps that have zero <code>component</code> pieces.</td></tr>
+                <tr><td><code>require_app_format</code></td><td><code>false</code> (<code>true</code> in app projects)</td><td>Requires server code to be wrapped in an <code>app &lt;Name&gt; { ... }</code> root block.</td></tr>
+                <tr><td><code>max_component_lines</code></td><td><code>120</code></td><td>Fails if any component grows past this line limit, forcing clean splitting.</td></tr>
+                <tr><td><code>max_functions_per_component</code></td><td><code>8</code></td><td>Caps functions per component so responsibilities stay focused.</td></tr>
+                <tr><td><code>forbid_serve_in_component</code></td><td><code>true</code></td><td>Blocks <code>serve()</code> inside components; only <code>app</code> may bind ports.</td></tr>
+                <tr><td><code>max_nesting_depth</code></td><td><code>5</code></td><td>Flags deeply nested <code>if</code> / <code>while</code> / <code>for</code> blocks.</td></tr>
+                <tr><td><code>forbid_calls</code></td><td><code>[]</code></td><td>Custom list of function names disallowed across your project.</td></tr>
+                <tr><td><em>Automatic checks</em></td><td>Always On</td><td>Blocks circular component dependencies (<code>CircularComponentDep</code>), duplicate component names, and private cross-component calls.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Language Syntax Snapshot -->
+    <section class="section section-tinted" id="syntax">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Quick Reference</span>
+          <h2>Metor 2 Language Syntax Snapshot</h2>
+          <p>Clean, immutable-by-default syntax with optional type annotations and built-in test assertions.</p>
+        </div>
+        <div class="syntax-grid">
+          <div class="syntax-card">
+            <h4>Types &amp; Bindings</h4>
+            <pre><code><span class="kw">let</span> name: str = <span class="str">"Metor 2"</span>
+<span class="kw">let mut</span> count: num = <span class="num">0</span>
+<span class="kw">const</span> MAX_CONN: num = <span class="num">128</span>
+<span class="kw">let</span> active: bool = <span class="kw">true</span>
+<span class="kw">let</span> nums: array = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]</code></pre>
+            <p class="syntax-note">Types: <code>num</code>, <code>str</code>, <code>bool</code>, <code>array</code>, <code>void</code>. Reassigning a non-<code>mut</code> binding is a compile error.</p>
+          </div>
+          <div class="syntax-card">
+            <h4>Control Flow &amp; Loops</h4>
+            <pre><code><span class="kw">if</span> count == <span class="num">0</span> &amp;&amp; active {
+    print <span class="str">"ready"</span>
+} <span class="kw">else if</span> count &gt; <span class="num">10</span> {
+    print <span class="str">"busy"</span>
+}
+<span class="kw">while</span> count &lt; <span class="num">3</span> {
+    count = count + <span class="num">1</span>
+}
+<span class="kw">for</span> x <span class="kw">in</span> nums { print x }</code></pre>
+            <p class="syntax-note">Supports <code>== != &lt; &lt;= &gt; &gt;=</code>, <code>&amp;&amp; || !</code>, <code>%</code>, unary <code>-</code>, <code>break</code>, and <code>continue</code>.</p>
+          </div>
+          <div class="syntax-card">
+            <h4>Visibility, Arrows &amp; Tests</h4>
+            <pre><code><span class="kw">component</span> MathOps {
+    <span class="kw">pub fn</span> add(a: num, b: num): num =&gt; a + b
+    <span class="kw">fn</span> secret(): num { <span class="kw">return</span> <span class="num">7</span> }
+}
+
+<span class="kw">fn</span> test_add() {
+    assert_eq(MathOps.add(<span class="num">2</span>, <span class="num">3</span>), <span class="num">5</span>, <span class="str">"sum"</span>)
+    assert(<span class="kw">true</span>, <span class="str">"ok"</span>)
+}</code></pre>
+            <p class="syntax-note">Only <code>pub fn</code> is callable across components. Run tests with <code>forge test .</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Forge CLI -->
     <section class="section" id="cli">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Toolchain</span>
-          <h2>The Forge CLI</h2>
-          <p>Everything you need to scaffold, format, test, check rules, and run Metor 2 projects.</p>
+          <h2>The Forge CLI (All 12 Commands)</h2>
+          <p>Everything you need to scaffold, format, inspect rules, test, build, and run Metor 2 projects.</p>
         </div>
         <div class="cli-grid">
           <div class="cli-card"><code>forge new my_server</code><p>Scaffold a component-divided Metor 2 app with power, security, and rule defaults.</p></div>
           <div class="cli-card"><code>forge component auth --caps crypto</code><p>Create a new isolated component piece under <code>src/components/</code>.</p></div>
           <div class="cli-card"><code>forge check . --strict</code><p>Validate types, capabilities, circular dependencies, and custom rules.</p></div>
+          <div class="cli-card"><code>forge rules .</code><p>Display active <code>[rules]</code>, <code>[power]</code>, and <code>[security]</code> configuration from <code>metos.toml</code>.</p></div>
+          <div class="cli-card"><code>forge build . -o server</code><p>Compile a <code>.mtr</code> file or component-divided project into a standalone native executable.</p></div>
+          <div class="cli-card"><code>forge run .</code><p>Compile and execute a <code>.mtr</code> file or app directory directly.</p></div>
+          <div class="cli-card"><code>forge install</code><p>Install dependencies declared in <code>metos.toml</code> into <code>metos_modules/</code>.</p></div>
           <div class="cli-card"><code>forge std</code><p>List all 22 built-in standard &amp; server-room components.</p></div>
           <div class="cli-card"><code>forge fmt .</code><p>Format all <code>.mtr</code> files to canonical Metor 2 style.</p></div>
           <div class="cli-card"><code>forge test .</code><p>Run built-in <code>test_*()</code> suites with <code>assert</code> and <code>assert_eq</code>.</p></div>
@@ -407,7 +581,13 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
         <div>
           <span class="eyebrow">Quick Start</span>
           <h2>Run your first Metor 2 server-room app</h2>
-          <p>Requires Rust &amp; Cargo plus a standard C compiler (<code>cc</code>, <code>gcc</code>, or <code>clang</code>). Optional LLVM 15 backend available via <code>--features llvm</code>.</p>
+          <p>Metor 2 compiles natively via a standard C compiler (<code>cc</code>, <code>gcc</code>, or <code>clang</code>). If <code>forge doctor</code> reports it missing, install it once:</p>
+          <ul class="prereq-list">
+            <li><strong>Windows:</strong> Install MSYS2 (<code>pacman -S mingw-w64-ucrt-x86_64-gcc</code>) or Visual Studio Build Tools</li>
+            <li><strong>macOS:</strong> Run <code>xcode-select --install</code></li>
+            <li><strong>Linux (Ubuntu/Debian):</strong> Run <code>sudo apt install build-essential</code></li>
+          </ul>
+          <p class="prereq-opt">Optional LLVM 15 backend: build with <code>cargo build --features llvm</code>.</p>
           <div class="doc-links">
             <a href="getting-started.md" class="doc-chip">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
