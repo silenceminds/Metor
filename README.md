@@ -40,14 +40,32 @@
 
 ---
 
-## Quick Start
+## Quick Install (No Cloning Required)
+
+Install **Metor 2** (`forge` / `metor`) just like Rust or Go with a single command:
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/silenceminds/Metor/main/scripts/install.ps1 | iex
+```
+
+**macOS / Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/silenceminds/Metor/main/scripts/install.sh | sh
+```
+
+**Or via Cargo:**
+```bash
+cargo install --git https://github.com/silenceminds/Metor.git
+```
+
+After installing, restart your terminal and run:
 
 ```bash
-cargo test                      # Run all unit & stdlib validation tests
-cargo run -- doctor             # Check toolchain
-cargo run -- std                # List all 22 built-in components
-cargo run -- check examples/datacenter_app
-cargo run -- run examples/datacenter_app
+forge doctor                    # Verify toolchain
+forge std                       # List all 22 built-in components
+forge new my_server             # Create a component-divided Metor 2 app
+forge run my_server             # Check, compile & run natively
 ```
 
 Optional LLVM 15 backend:

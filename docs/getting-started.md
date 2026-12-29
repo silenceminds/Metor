@@ -8,12 +8,29 @@
 - **C Compiler** (`cc`, `gcc`, or `clang`) for linking native executables
 - *Optional*: LLVM 15 (only needed if you build with `--features llvm`)
 
-## 1. Check Your Toolchain
+## 1. Install Metor 2 (One-Line Installer)
 
+Install **Metor 2** globally — no cloning required:
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/silenceminds/Metor/main/scripts/install.ps1 | iex
+```
+
+**macOS / Linux:**
 ```bash
-git clone https://github.com/silenceminds/Metor.git
-cd Metor
-cargo run -- doctor
+curl -fsSL https://raw.githubusercontent.com/silenceminds/Metor/main/scripts/install.sh | sh
+```
+
+**Or via Cargo directly:**
+```bash
+cargo install --git https://github.com/silenceminds/Metor.git
+```
+
+Verify your toolchain:
+```bash
+forge doctor
+forge std
 ```
 
 ## 2. Create a Component-Divided App

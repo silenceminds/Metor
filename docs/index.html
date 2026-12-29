@@ -352,15 +352,19 @@ forbid_serve_in_component = <span class="num">true</span></code></pre>
         <div class="terminal-card">
           <div class="term-head">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="term-title">Terminal</span>
+            <span class="term-title">Install Metor 2 (No Git Clone Needed)</span>
             <button class="copy-btn" data-copy-target="installCmd">Copy</button>
           </div>
-          <pre id="installCmd"><code>git clone https://github.com/silenceminds/Metor.git
-cd Metor
-cargo run -- doctor
-cargo run -- std
-cargo run -- check examples/datacenter_app
-cargo run -- run examples/datacenter_app</code></pre>
+          <pre id="installCmd"><code># Windows (PowerShell)
+irm https://raw.githubusercontent.com/silenceminds/Metor/main/scripts/install.ps1 | iex
+
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/silenceminds/Metor/main/scripts/install.sh | sh
+
+# Verify &amp; start building
+forge doctor
+forge new my_server
+forge run my_server</code></pre>
         </div>
       </div>
     </section>
